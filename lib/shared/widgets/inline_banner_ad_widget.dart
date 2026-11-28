@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
+import '../../core/services/ad_consent.dart';
 import '../../core/config/app_config.dart';
 import '../../core/services/admob_service.dart';
 
@@ -41,6 +42,8 @@ class _InlineBannerAdWidgetState extends State<InlineBannerAdWidget> {
   Future<void> _load() async {
     if (_disposed || !mounted) return;
     if (!_adMobService.shouldShowAds) return;
+    await AdConsent.whenReady;
+    if (_disposed || !mounted) return;
     if (_isLoading || _isLoaded) return;
     _isLoading = true;
 

@@ -4,7 +4,7 @@ import 'package:firebase_core/firebase_core.dart';
 
 import 'package:quicko_app/firebase_options.dart';
 
-import '../services/admob_service.dart';
+import '../services/ad_consent.dart';
 import '../services/in_app_purchase_service.dart';
 import '../services/interstitial_ad_service.dart';
 import '../services/sound_settings_service.dart';
@@ -65,8 +65,9 @@ class AppInitializer {
       SoundSettingsService.ensureInitialized(),
     ]);
 
-    await AdMobService().initialize();
-    await InterstitialAdService().initialize();
+    // Ads (SDK init and preload) wait for the consent flow; startup does not.
+    AdConsent.gather();
+    AdConsent.whenReady.then((_) => InterstitialAdService().initialize());
 
     // Reset session upsell flag on app start
     InterstitialAdService().resetSessionUpsellFlag();

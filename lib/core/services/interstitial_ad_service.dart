@@ -1,4 +1,5 @@
 import 'package:google_mobile_ads/google_mobile_ads.dart';
+import 'ad_consent.dart';
 import '../config/app_config.dart';
 import 'in_app_purchase_service.dart';
 import 'package:flutter/material.dart';
@@ -83,7 +84,7 @@ class InterstitialAdService {
   /// Load interstitial ad
   Future<bool> loadInterstitialAd() async {
     // Don't load interstitial ads if user has ad-free subscription
-    if (!_shouldShowAds) {
+    if (!_shouldShowAds || !AdConsent.isReady) {
       return false;
     }
 

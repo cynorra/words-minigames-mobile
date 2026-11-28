@@ -10,6 +10,7 @@ import '../../../shared/widgets/app_bars.dart';
 import '../../../shared/widgets/settings_option_widget.dart';
 import '../../../shared/widgets/animated_screen_widget.dart';
 import '../../../core/services/animation_service.dart';
+import '../../../core/services/ad_consent.dart';
 import '../../../core/utils/share_utils.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 import 'dart:io';
@@ -91,19 +92,30 @@ class _SettingsScreenState extends State<SettingsScreen> {
     );
 
     return Column(
-      children:
-          settingsOptions.map((option) {
-            return Column(
-              children: [
-                SettingsOptionWidget(
-                  optionData: option,
-                  onTap: () => _handleSettingsOptionTap(context, option.route),
-                  showArrow: true,
-                ),
-                const SizedBox(height: AppConstants.mediumSpacing),
-              ],
+      children: [
+        ...settingsOptions.map((option) {
+          return Column(
+            children: [
+              SettingsOptionWidget(
+                optionData: option,
+                onTap: () => _handleSettingsOptionTap(context, option.route),
+                showArrow: true,
+              ),
+              const SizedBox(height: AppConstants.mediumSpacing),
+            ],
+          );
+        }),
+        FutureBuilder<bool>(
+          future: AdConsent.privacyOptionsRequired(),
+          builder: (context, snapshot) {
+            if (snapshot.data != true) return const SizedBox.shrink();
+            return const TextButton(
+              onPressed: AdConsent.showPrivacyOptions,
+              child: Text('Ad privacy choices'),
             );
-          }).toList(),
+          },
+        ),
+      ],
     );
   }
 

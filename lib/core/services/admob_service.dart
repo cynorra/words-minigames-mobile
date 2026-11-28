@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
+import 'ad_consent.dart';
 import '../config/app_config.dart';
 import 'in_app_purchase_service.dart';
 import '../providers/in_app_purchase_provider.dart';
@@ -26,7 +27,7 @@ class AdMobService {
 
   /// Initialize AdMob
   Future<void> initialize() async {
-    await MobileAds.instance.initialize();
+    AdConsent.gather();
   }
 
   /// Set up listener for ad-free status changes
@@ -63,7 +64,7 @@ class AdMobService {
   /// Load rewarded ad
   Future<bool> loadRewardedAd() async {
     // Don't load ads if user has ad-free subscription
-    if (!shouldShowAds) {
+    if (!shouldShowAds || !AdConsent.isReady) {
       return false;
     }
 
@@ -166,7 +167,7 @@ class AdMobService {
   /// Load banner ad
   Future<bool> loadBannerAd() async {
     // Don't load banner ads if user has ad-free subscription
-    if (!shouldShowAds) {
+    if (!shouldShowAds || !AdConsent.isReady) {
       return false;
     }
 
@@ -219,7 +220,7 @@ class AdMobService {
   /// Load leaderboard banner ad
   Future<bool> loadLeaderboardBannerAd() async {
     // Don't load banner ads if user has ad-free subscription
-    if (!shouldShowAds) {
+    if (!shouldShowAds || !AdConsent.isReady) {
       return false;
     }
 
