@@ -16,10 +16,10 @@ class AppConfig {
   static const String _prodAndroidRewarded = 'ca-app-pub-4674211063760769/7822897035';
 
   // Official Live iOS AdMob IDs
-  static const String _prodIosBanner = 'ca-app-pub-4674211063760769/9584879730';
-  static const String _prodIosLeaderboardBanner = 'ca-app-pub-4674211063760769/2173293578';
-  static const String _prodIosInterstitial = 'ca-app-pub-4674211063760769/2075746330';
-  static const String _prodIosRewarded = 'ca-app-pub-4674211063760769/7555496667';
+  static const String _prodIosBanner = 'ca-app-pub-4674211063760769/9907066440';
+  static const String _prodIosLeaderboardBanner = 'ca-app-pub-4674211063760769/4603126692';
+  static const String _prodIosInterstitial = 'ca-app-pub-4674211063760769/6457941879';
+  static const String _prodIosRewarded = 'ca-app-pub-4674211063760769/5828220630';
 
   // Banner Ad Unit ID
   String get bannerAdUnitId {

@@ -2,4 +2,4 @@
 #include "Generated.xcconfig"
 
 // AdMob Configuration for Release
-ADMOB_APP_ID=ca-app-pub-4674211063760769~4966644738
+ADMOB_APP_ID=ca-app-pub-4674211063760769~3657710683

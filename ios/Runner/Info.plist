@@ -24,12 +24,21 @@
 		<string>????</string>
 		<key>CFBundleURLTypes</key>
 		<array>
-			<dict/>
+			<dict>
+				<key>CFBundleTypeRole</key>
+				<string>Editor</string>
+				<key>CFBundleURLSchemes</key>
+				<array>
+					<string>com.googleusercontent.apps.610435629383-85ue5tu5v6l42og6c0m9d6795n05otv3</string>
+				</array>
+			</dict>
 		</array>
 		<key>CFBundleVersion</key>
 		<string>$(FLUTTER_BUILD_NUMBER)</string>
 		<key>GADApplicationIdentifier</key>
 		<string>$(ADMOB_APP_ID)</string>
+		<key>ITSAppUsesNonExemptEncryption</key>
+		<false/>
 		<key>LSRequiresIPhoneOS</key>
 		<true/>
 		<key>SKAdNetworkItems</key>
@@ -219,6 +228,8 @@
 				<string>3qcr597p9d.skadnetwork</string>
 			</dict>
 		</array>
+		<key>NSPhotoLibraryAddUsageDescription</key>
+		<string>Save your score card to your photos.</string>
 		<key>UIApplicationSupportsIndirectInputEvents</key>
 		<true/>
 		<key>UILaunchStoryboardName</key>
