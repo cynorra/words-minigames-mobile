@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'ad_consent.dart';
@@ -18,6 +19,7 @@ class AdMobService {
   String get _leaderboardBannerAdUnitId => _config.leaderboardBannerAdUnitId;
 
   RewardedAd? _rewardedAd;
+  Future<bool>? _pendingLoad;
   BannerAd? _bannerAd;
   bool _isAdLoaded = false;
   bool _isAdLoading = false;
@@ -68,9 +70,12 @@ class AdMobService {
       return false;
     }
 
-    if (_isAdLoading || _isAdLoaded) return _isAdLoaded;
+    if (_isAdLoaded) return true;
+    if (_isAdLoading) return _pendingLoad ?? Future.value(false);
 
     _isAdLoading = true;
+    final done = Completer<bool>();
+    _pendingLoad = done.future.timeout(const Duration(seconds: 15), onTimeout: () => false);
 
     try {
       await RewardedAd.load(
@@ -84,19 +89,22 @@ class AdMobService {
 
             // Set up ad event listeners
             _setupAdEventListeners();
+            if (!done.isCompleted) done.complete(true);
           },
           onAdFailedToLoad: (error) {
             _isAdLoaded = false;
             _isAdLoading = false;
+            if (!done.isCompleted) done.complete(false);
           },
         ),
       );
     } catch (e) {
       _isAdLoaded = false;
       _isAdLoading = false;
+      if (!done.isCompleted) done.complete(false);
     }
 
-    return _isAdLoaded;
+    return _pendingLoad!;
   }
 
   /// Setup default ad event listeners (without external callbacks)
@@ -142,6 +150,7 @@ class AdMobService {
           _isAdLoaded = false;
           _rewardedAd = null;
           onAdClosed();
+          loadRewardedAd();
         },
         onAdFailedToShowFullScreenContent: (ad, error) {
           _isAdLoaded = false;
